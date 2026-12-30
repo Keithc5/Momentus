@@ -7,11 +7,11 @@ This is the canonical development backlog. Update it alongside development commi
 
 ## Progress
 
-**27/83 tasks verified complete locally; 56 outstanding.** Eight future features are deferred. Deployment verification is tracked separately and is not yet complete.
+**29/83 tasks verified complete; 54 outstanding.** Eight future features are deferred. Foundation build and deployment verified for application commit `fce1356d51eafd02dd1c17036ee23e85083be1fa`.
 
 | Phase | Complete | Total | Status |
 | --- | ---: | ---: | --- |
-| 01 — Application foundation | 4 | 8 | Local verification / remaining work tracked |
+| 01 — Application foundation | 6 | 8 | Build and deployment verified; remaining work tracked |
 | 02 — Exercise library | 6 | 6 | Local verification / remaining work tracked |
 | 03 — Workout logging | 10 | 12 | Local verification / remaining work tracked |
 | 04 — Programme management | 0 | 11 | Pending review / development |
@@ -36,9 +36,9 @@ This is the canonical development backlog. Update it alongside development commi
 
 ### 01. Application foundation
 
-- [ ] **MT-01-01** — Verify and configure Momentus GitHub repository — Partial: repository identity and write access verified; inherited static app audited. Pages configuration still needs deployed verification.
+- [x] **MT-01-01** — Verify and configure Momentus GitHub repository — Repository identity/access and inherited code audited; Pages deploy verified.
 - [x] **MT-01-02** — Establish React and TypeScript project structure
-- [ ] **MT-01-03** — Configure automated deployment — Partial: build, test and Pages workflow authored; GitHub Actions/deployment result pending.
+- [x] **MT-01-03** — Configure automated deployment — Both Pages deployment paths succeeded; CI checks the branch-published artifacts against a clean build.
 - [ ] **MT-01-04** — Create responsive application navigation — Partial: responsive Training, Library, History and Settings navigation works; main Today/Planner/Tasks/Progress integration deferred to later phases.
 - [x] **MT-01-05** — Implement light and dark modes
 - [x] **MT-01-06** — Configure IndexedDB local storage
@@ -137,7 +137,7 @@ This is the canonical development backlog. Update it alongside development commi
 - [ ] **MT-09-04** — Validate workout and programme calculations — Partial: workout set/previous/duplicate/migration model tests pass; programme calculations pending.
 - [ ] **MT-09-05** — Test scheduling and rescheduling scenarios
 - [ ] **MT-09-06** — Test gym editor and equipment history
-- [ ] **MT-09-07** — Test mobile and desktop layouts — Partial: 390px mobile browser tested; desktop-specific layout validation pending.
+- [ ] **MT-09-07** — Test mobile and desktop layouts — Partial: 390px mobile browser end-to-end tested; Training home visually inspected at 390px and 1280px, no horizontal overflow. Full desktop screen validation pending.
 - [x] **MT-09-08** — Test light and dark modes
 - [ ] **MT-09-09** — Review privacy and security
 - [ ] **MT-09-10** — Complete end-to-end acceptance testing
@@ -186,3 +186,5 @@ This is the canonical development backlog. Update it alongside development commi
 
 - 2026-12-30 — GitHub also runs the inherited branch-based Pages deployment. Its first run served the unbuilt source entry at the live URL. To keep both deployment paths functional, Vite now builds from `web/index.html`; root `index.html`, `assets/`, manifest, icons and worker are generated publish artifacts. Run `npm run prepare:pages` and commit the regenerated root files with every frontend change. CI checks the root artifacts against a clean build. This fallback can be removed once Pages is explicitly configured for GitHub Actions only.
 - 2026-12-30 — First GitHub CI compile and unit tests passed; the offline browser test exposed a final-save/reload race. Final save now waits for the IndexedDB transaction before opening history, with retryable failure and draft retention. Local browser regression passed after the fix; rerun CI via corrective commit.
+
+- 2026-12-30 — Corrective application commit `fce1356d51eafd02dd1c17036ee23e85083be1fa`: [CI and deployment](https://github.com/Keithc5/Momentus/actions/runs/52733828883) succeeded, including clean install, model tests, production build, root artifact consistency, browser regression and Pages deployment. [Branch Pages deployment](https://github.com/Keithc5/Momentus/actions/runs/52733826994) also succeeded. Independently fetched all seven live static files (HTML, JS, CSS, two icons, manifest and worker) and verified byte-for-byte equality with the locally browser-tested production output. Direct live Chromium navigation could not be completed due to executor network/certificate limitations; no certificate checks were disabled. Physical iPhone installation remains pending. Documentation-only status commit does not change deployed assets. README remains intentionally deferred to MT-09-12.
