@@ -64,11 +64,11 @@ export function isState(x:unknown):x is State {
 
 export type Prescription = {exerciseId:string; sets:number; target:string};
 export type Session = {id:string; name:string; day:number; items:Prescription[]};
-export type Programme = {id:string; name:string; archived:boolean; sessions:Session[]};
+export type Programme = {sequential?:boolean; id:string; name:string; archived:boolean; sessions:Session[]};
 export const weekdays = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 export function validProgramme(p:Programme, exercises:Exercise[]) {
  const named=(v:string)=>typeof v==='string' && !!v.trim();
- return !!p && named(p.id) && named(p.name) && typeof p.archived==='boolean' &&
+ return !!p && (p.sequential===undefined||typeof p.sequential==="boolean") && named(p.id) && named(p.name) && typeof p.archived==='boolean' &&
   Array.isArray(p.sessions) && p.sessions.length>0 &&
   p.sessions.every(s=>s && named(s.id) && named(s.name) && Number.isInteger(s.day) &&
    s.day>=0 && s.day<7 && Array.isArray(s.items) && s.items.length>0 &&
@@ -78,7 +78,7 @@ export function validProgramme(p:Programme, exercises:Exercise[]) {
     if(!exercise || !/^[1-9]\d{0,3}(-[1-9]\d{0,3})?$/.test(i.target)) return false;
     const [low,high]=i.target.split('-').map(Number);
     return high===undefined || high>=low;
-   })) && new Set(p.sessions.map(s=>s.id)).size===p.sessions.length;
+   })) && (!p.sequential || new Set(p.sessions.map(s=>s.day)).size===p.sessions.length) && new Set(p.sessions.map(s=>s.id)).size===p.sessions.length;
 }
 export function plannedWorkout(p:Programme,s:Session,all:Exercise[]):Workout {
  return {...newWorkout(),sessionId:s.id,name:p.name+' · '+s.name,

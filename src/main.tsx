@@ -1,3 +1,4 @@
+import {schedule} from './schedule.ts';
 import {Plans} from './Plans.tsx';
 import {plannedWorkout,type Programme,type Session} from './model.ts';
 import React,{useEffect,useRef,useState} from 'react';
@@ -62,10 +63,10 @@ function App(){
  <button className="secondary full" onClick={()=>setPicker(!picker)}>{picker?'Close exercise picker':'+ Add exercise'}</button>{picker&&<ExerciseLibrary all={all} onChoose={addExercise} onSave={e=>update(s=>({...s,customExercises:[...s.customExercises.filter(x=>x.id!==e.id),e]}))}/>}
  <button className="secondary full" onClick={()=>setShowPaste(v=>!v)}>{showPaste?'Close notes import':'Paste workout notes'}</button>{showPaste&&<div className="panel"><label>Paste existing workout notes<textarea value={pasted} onChange={e=>setPasted(e.target.value)} placeholder={'Bench press\n40 kg\n10, 10, 8'}/></label><p className="muted small">Imported sets are unchecked. Review each exercise, weight and repetition before marking complete.</p><button className="primary" disabled={!pasted.trim()} onClick={()=>{const imported=parseNotes(pasted,state.customExercises);changeDraft(w=>({...w,exercises:[...w.exercises,...imported]}));setPasted('');setShowPaste(false)}}>Add notes to draft</button></div>}<label className="notes">Workout notes<textarea value={draft.notes} placeholder="Optional" onChange={e=>changeDraft(w=>({...w,notes:e.target.value}))}/></label><button className="primary full" disabled={savingWorkout} onClick={saveWorkout}>{savingWorkout?'Saving workout…':'Save workout'}</button><p className="muted small">Only checked sets are included. Your draft is saved locally as you work.</p></>:<>
  <div className="page-title"><div><p className="eyebrow">{new Date().toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'})}</p><h2>Training</h2></div></div>
- {plans.filter(p=>!p.archived).map(p=>p.sessions.filter(s=>s.day===(new Date().getDay()+6)%7).map(s=>
-  <article className="panel plan" key={p.id+s.id}><p className="eyebrow">{p.name} · Today</p><h3>{s.name}</h3>
-  {state.workouts.some(w=>w.sessionId===s.id&&w.date===localDate())?<strong>Completed today</strong>:
-   <button className="primary" onClick={()=>start(p,s)}>Start {s.name}</button>}</article>))}
+ {plans.map(p=>schedule(p,state.workouts).map(({session:s,when,done})=>
+  <article className="panel plan" key={p.id+s.id}><p className="eyebrow">{p.name} · {when}</p><h3>{s.name}</h3>
+  {done?<strong>Completed today</strong>:
+   <button className="primary" onClick={()=>start(p,s)}>{when==='Today'?'Start ':'Start early · '}{s.name}</button>}</article>))}
  <div className="hero"><p className="eyebrow">YOUR NEXT SESSION</p><h2>Make it count.</h2><p>Log a workout at your gym, at home, or anywhere else.</p><button className="primary" onClick={()=>newLog()}>+ Log workout</button></div>
  <div className="panel past"><div><h3>Log a past workout</h3><p className="muted">Record a session you already completed.</p></div><div className="date-action"><input type="date" aria-label="Past workout date" value={date} max={localDate()} onChange={e=>setDate(e.target.value)}/><button className="secondary" disabled={!date||date>localDate()} onClick={()=>newLog(date)}>Log</button></div></div>
  <div className="shortcuts"><button className="panel" onClick={()=>setPage('Library')}><strong>Exercise library</strong><span>{all.length} exercises ›</span></button><button className="panel" onClick={()=>setPage('History')}><strong>Workout history</strong><span>{state.workouts.length} workouts ›</span></button></div>

@@ -7,14 +7,14 @@ This is the canonical development backlog. Update it alongside development commi
 
 ## Progress
 
-**36/83 tasks verified complete; 47 outstanding.** Eight future features are deferred. Foundation build and deployment verified for application commit `fce1356d51eafd02dd1c17036ee23e85083be1fa`.
+**39/83 tasks verified complete; 44 outstanding.** Eight future features are deferred. Foundation build and deployment verified for application commit `fce1356d51eafd02dd1c17036ee23e85083be1fa`.
 
 | Phase | Complete | Total | Status |
 | --- | ---: | ---: | --- |
 | 01 — Application foundation | 6 | 8 | Build and deployment verified; remaining work tracked |
 | 02 — Exercise library | 6 | 6 | Local verification / remaining work tracked |
 | 03 — Workout logging | 12 | 12 | Locally verified |
-| 04 — Programme management | 5 | 11 | Fixed weekly plans verified locally |
+| 04 — Programme management | 8 | 11 | Fixed and sequential plans verified locally |
 | 05 — History and progress | 3 | 8 | Local verification / remaining work tracked |
 | 06 — Gym and equipment mapping | 0 | 12 | Pending review / development |
 | 07 — AI programme generation | 0 | 7 | Pending review / development |
@@ -71,17 +71,19 @@ This is the canonical development backlog. Update it alongside development commi
 
 ### 04. Programme management
 
+Local schedule tests cover all three templates, skipped training days, rotation wraparound and fixed schedules. The offline browser test creates a full body plan and checks the next session after saving and reloading.
+
 Local verification with tests/plans.test.ts and tests/browser.mjs against static dist covered two weekly sessions, fixed and ranged reps, multiple active plans, edits, archive, reactivation, offline logging and backup replacement. Deployment pending.
 
 - [x] **MT-04-01** — Create manual programme builder
-- [ ] **MT-04-02** — Create predefined training split templates
+- [x] **MT-04-02** — Create predefined training split templates
 - [x] **MT-04-03** — Configure weekly training frequency by adding or removing weekly sessions
 - [ ] **MT-04-04** — Configure available and excluded weekdays
-- [ ] **MT-04-05** — Support fixed and sequential scheduling — Fixed weekdays implemented. Sequential scheduling remains open.
+- [x] **MT-04-05** — Support fixed and sequential scheduling
 - [x] **MT-04-06** — Support fixed repetitions and repetition ranges
 - [x] **MT-04-07** — Implement multiple active programmes
 - [ ] **MT-04-08** — Support optional supersets
-- [ ] **MT-04-09** — Automatically reschedule missed workouts
+- [x] **MT-04-09** — Automatically reschedule missed workouts in sequential plans. Fixed plans retain their weekdays.
 - [ ] **MT-04-10** — Implement scheduling warnings and conflict resolution
 - [x] **MT-04-11** — Edit and archive programmes
 
