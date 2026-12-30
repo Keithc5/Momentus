@@ -1,0 +1,37 @@
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+const executablePath=process.env.CHROMIUM_PATH||'/usr/bin/chromium';
+const browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox']});
+const ctx=await browser.newContext({viewport:{width:390,height:844},colorScheme:'dark'});
+const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+const base=process.env.TEST_BASE_URL||'http://127.0.0.1:4173/';
+try{
+ await page.goto(base);await page.getByRole('button',{name:'+ Log workout'}).click();
+ await page.getByRole('textbox',{name:'Search exercises'}).fill('chest press');await page.getByRole('button',{name:'Add Chest press',exact:true}).click();
+ await page.getByLabel('Chest press set 1 weight').fill('40');await page.getByLabel('Chest press set 1 reps').fill('10');await page.getByLabel('Chest press set 1 complete').check();
+ assert.equal(await page.getByLabel('Chest press set 2 weight').inputValue(),'40');await page.getByText('Saved on this device',{exact:true}).waitFor();await page.reload();
+ await page.getByLabel('Chest press set 1 reps').waitFor();assert.equal(await page.getByLabel('Chest press set 1 reps').inputValue(),'10');
+ await page.getByRole('button',{name:'Save workout',exact:true}).click();await page.getByRole('heading',{name:'Workout history'}).waitFor();await page.getByText('40 kg × 10 reps').waitFor();
+ await page.getByRole('button',{name:'Duplicate',exact:true}).click();assert.equal(await page.getByLabel('Chest press set 1 weight').inputValue(),'');assert.equal(await page.getByLabel('Chest press set 1 reps').inputValue(),'');
+ await page.getByRole('button',{name:'Discard',exact:true}).click({trial:true});page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Discard',exact:true}).click();await page.getByText('Saved on this device',{exact:true}).waitFor();
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload();await page.getByRole('heading',{name:'Training',exact:true}).waitFor();
+ await page.evaluate(async()=>{if(!navigator.serviceWorker.controller)throw Error('No service worker controller')});
+ await page.emulateMedia({colorScheme:'light'});assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).colorScheme),'light');
+ await page.emulateMedia({colorScheme:'dark'});assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).colorScheme),'dark');
+ await page.getByRole('button',{name:'Library',exact:true}).click();
+ await page.getByRole('button',{name:'+ Custom',exact:true}).click();await page.getByRole('textbox',{name:'Name',exact:true}).fill('Test custom lift');
+ await page.locator('.custom-form').getByRole('button',{name:'Arms',exact:true}).click();await page.locator('.custom-form').getByRole('button',{name:'Core',exact:true}).click();await page.getByRole('button',{name:'Save exercise',exact:true}).click();await page.getByText('Test custom lift',{exact:true}).waitFor();
+ await page.locator('.library-row').filter({hasText:'Test custom lift'}).getByRole('button',{name:'Edit',exact:true}).click();await page.getByRole('textbox',{name:'Name',exact:true}).fill('Test custom lift edited');await page.getByRole('button',{name:'Save exercise',exact:true}).click();await page.getByText('Test custom lift edited',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Training',exact:true}).click();
+ await page.getByLabel('Past workout date').fill('2026-01-01');await page.getByRole('button',{name:'Log',exact:true}).click();await page.getByRole('textbox',{name:'Search exercises'}).fill('bench press');await page.getByRole('button',{name:'Add Bench press',exact:true}).click();
+ await page.getByRole('button',{name:'+ Add set',exact:true}).click();assert.equal(await page.getByLabel('Bench press set 4 reps').count(),1);await page.getByRole('button',{name:'Remove set 4',exact:true}).click();assert.equal(await page.getByLabel('Bench press set 4 reps').count(),0);
+ await page.getByLabel('Bench press set 1 reps').fill('8');await page.getByLabel('Bench press set 1 complete').check();await page.getByRole('textbox',{name:'Exercise notes',exact:true}).fill('Exercise note test');await page.getByRole('textbox',{name:'Workout notes',exact:true}).fill('Workout note test');await page.getByRole('button',{name:'Save workout',exact:true}).click();await page.getByText('Exercise note test',{exact:true}).waitFor();await page.getByText('Workout note test',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Training',exact:true}).click();
+ await ctx.setOffline(true);await page.reload();await page.getByRole('button',{name:'+ Log workout'}).click();await page.getByRole('textbox',{name:'Search exercises'}).fill('running');await page.getByRole('button',{name:'Add Running',exact:true}).click();await page.getByLabel('Running set 1 minutes').fill('20');await page.getByLabel('Running set 1 complete').check();await page.getByRole('button',{name:'Save workout',exact:true}).click();await page.getByText('20 min').waitFor();await page.reload();await page.getByRole('button',{name:'History',exact:true}).click();await page.getByText('20 min').waitFor();
+ await page.getByRole('button',{name:'History',exact:true}).click();const chest=page.locator('article').filter({hasText:'Chest press'});await chest.getByRole('button',{name:'Edit',exact:true}).click();await page.getByLabel('Chest press set 1 reps').fill('11');await page.getByRole('button',{name:'Save workout',exact:true}).click();await page.getByText('40 kg × 11 reps').waitFor();
+ await page.getByRole('button',{name:'Settings',exact:true}).click();
+ const backupPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Export backup',exact:true}).click();const backup=await backupPromise;assert.equal(backup.suggestedFilename(),'momentus-backup.json');
+ const csvPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Export CSV',exact:true}).click();const csv=await csvPromise;assert.equal(csv.suggestedFilename(),'momentus-workouts.csv');
+ const payload=await backup.path();page.once('dialog',d=>d.accept());await page.locator('input[type=file]').setInputFiles(payload);await page.getByText('Offline · Saved on this device',{exact:true}).waitFor();
+ assert.deepEqual(errors,[]);console.log('PASS mobile logging, weight carry-forward, draft persistence, save, duplicate, offline reload and cardio logging');
+}finally{await browser.close()}

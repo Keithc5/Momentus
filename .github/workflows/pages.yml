@@ -1,38 +1,48 @@
-name: Deploy MyPersonalPT to GitHub Pages
-
+name: Deploy Momentus to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
-  group: pages
+  group: momentus-pages-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Install test browser
+        run: npx playwright-core install --with-deps chromium
+      - name: Browser smoke tests
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist &
+          CHROMIUM_PATH="$(node -e "import('playwright-core').then(({chromium})=>console.log(chromium.executablePath()))")" npm run test:browser
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      - name: Validate static app
-        run: |
-          test -s index.html
-          grep -q 'MyPersonalPT' index.html
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Upload static site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - name: Deploy to Pages
-        id: deployment
+      - uses: actions/configure-pages@v5
+      - id: deployment
         uses: actions/deploy-pages@v4

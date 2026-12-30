@@ -7,19 +7,19 @@ This is the canonical development backlog. Update it alongside development commi
 
 ## Progress
 
-**0/83 tasks verified complete; 83 outstanding.** Eight future features are deferred. The repository rename and access are verified; configuration and review are not yet complete.
+**27/83 tasks verified complete locally; 56 outstanding.** Eight future features are deferred. Deployment verification is tracked separately and is not yet complete.
 
 | Phase | Complete | Total | Status |
 | --- | ---: | ---: | --- |
-| 01 — Application foundation | 0 | 8 | Partial (repository verified only) |
-| 02 — Exercise library | 0 | 6 | Pending review / development |
-| 03 — Workout logging | 0 | 12 | Pending review / development |
+| 01 — Application foundation | 4 | 8 | Local verification / remaining work tracked |
+| 02 — Exercise library | 6 | 6 | Local verification / remaining work tracked |
+| 03 — Workout logging | 10 | 12 | Local verification / remaining work tracked |
 | 04 — Programme management | 0 | 11 | Pending review / development |
-| 05 — History and progress | 0 | 8 | Pending review / development |
+| 05 — History and progress | 3 | 8 | Local verification / remaining work tracked |
 | 06 — Gym and equipment mapping | 0 | 12 | Pending review / development |
 | 07 — AI programme generation | 0 | 7 | Pending review / development |
 | 08 — Momentus planner integration | 0 | 7 | Pending review / development |
-| 09 — Testing and release | 0 | 12 | Pending review / development |
+| 09 — Testing and release | 4 | 12 | Local verification / remaining work tracked |
 
 ### Tracking rules
 
@@ -36,38 +36,38 @@ This is the canonical development backlog. Update it alongside development commi
 
 ### 01. Application foundation
 
-- [ ] **MT-01-01** — Verify and configure Momentus GitHub repository — Partial: renamed repository and access confirmed; configuration and inherited code audit pending.
-- [ ] **MT-01-02** — Establish React and TypeScript project structure
-- [ ] **MT-01-03** — Configure automated deployment
-- [ ] **MT-01-04** — Create responsive application navigation
-- [ ] **MT-01-05** — Implement light and dark modes
-- [ ] **MT-01-06** — Configure IndexedDB local storage
-- [ ] **MT-01-07** — Enable PWA installation on mobile
-- [ ] **MT-01-08** — Establish database structure for future multi-user support
+- [ ] **MT-01-01** — Verify and configure Momentus GitHub repository — Partial: repository identity and write access verified; inherited static app audited. Pages configuration still needs deployed verification.
+- [x] **MT-01-02** — Establish React and TypeScript project structure
+- [ ] **MT-01-03** — Configure automated deployment — Partial: build, test and Pages workflow authored; GitHub Actions/deployment result pending.
+- [ ] **MT-01-04** — Create responsive application navigation — Partial: responsive Training, Library, History and Settings navigation works; main Today/Planner/Tasks/Progress integration deferred to later phases.
+- [x] **MT-01-05** — Implement light and dark modes
+- [x] **MT-01-06** — Configure IndexedDB local storage
+- [ ] **MT-01-07** — Enable PWA installation on mobile — Partial: manifest, icons, app-relative service worker and offline shell tested at /Momentus/ in Chromium; physical iPhone install not verified.
+- [x] **MT-01-08** — Establish database structure for future multi-user support
 
 ### 02. Exercise library
 
-- [ ] **MT-02-01** — Populate standard exercise library
-- [ ] **MT-02-02** — Implement seven exercise categories
-- [ ] **MT-02-03** — Support exercises across multiple categories
-- [ ] **MT-02-04** — Implement exercise search and filtering
-- [ ] **MT-02-05** — Create and edit custom exercises
-- [ ] **MT-02-06** — Support basic cardio and rehabilitation exercises
+- [x] **MT-02-01** — Populate standard exercise library
+- [x] **MT-02-02** — Implement seven exercise categories
+- [x] **MT-02-03** — Support exercises across multiple categories
+- [x] **MT-02-04** — Implement exercise search and filtering
+- [x] **MT-02-05** — Create and edit custom exercises
+- [x] **MT-02-06** — Support basic cardio and rehabilitation exercises
 
 ### 03. Workout logging
 
-- [ ] **MT-03-01** — Create free workout logging interface
-- [ ] **MT-03-02** — Support retrospective workout logging
-- [ ] **MT-03-03** — Implement individual set completion
-- [ ] **MT-03-04** — Record weights and repetitions
-- [ ] **MT-03-05** — Display previous session performance
-- [ ] **MT-03-06** — Carry forward weight between current sets
-- [ ] **MT-03-07** — Add and remove sets and exercises
-- [ ] **MT-03-08** — Support exercise and workout notes
-- [ ] **MT-03-09** — Implement session-only exercise substitutions
-- [ ] **MT-03-10** — Save and resume incomplete workouts
-- [ ] **MT-03-11** — Edit completed workouts
-- [ ] **MT-03-12** — Duplicate previous workout structure
+- [x] **MT-03-01** — Create free workout logging interface
+- [x] **MT-03-02** — Support retrospective workout logging
+- [x] **MT-03-03** — Implement individual set completion
+- [x] **MT-03-04** — Record weights and repetitions
+- [x] **MT-03-05** — Display previous session performance
+- [x] **MT-03-06** — Carry forward weight between current sets
+- [ ] **MT-03-07** — Add and remove sets and exercises — Partial: add/remove sets and add exercises browser-tested; remove-exercise control implemented but not separately tested.
+- [x] **MT-03-08** — Support exercise and workout notes
+- [ ] **MT-03-09** — Implement session-only exercise substitutions — Partial: free-form draft editing supported; planned-workout substitutions require programme builder.
+- [x] **MT-03-10** — Save and resume incomplete workouts
+- [x] **MT-03-11** — Edit completed workouts
+- [x] **MT-03-12** — Duplicate previous workout structure
 
 ### 04. Programme management
 
@@ -85,14 +85,14 @@ This is the canonical development backlog. Update it alongside development commi
 
 ### 05. History and progress
 
-- [ ] **MT-05-01** — Create workout history interface
-- [ ] **MT-05-02** — Create individual exercise history
+- [x] **MT-05-01** — Create workout history interface
+- [ ] **MT-05-02** — Create individual exercise history — Partial: searchable workout/exercise history; dedicated exercise history page and charts pending.
 - [ ] **MT-05-03** — Implement maximum weight bar charts
 - [ ] **MT-05-04** — Implement total training volume bar charts
 - [ ] **MT-05-05** — Create body weight logging
 - [ ] **MT-05-06** — Implement body weight chart and optional target
-- [ ] **MT-05-07** — Implement CSV exports
-- [ ] **MT-05-08** — Implement full backup and restore
+- [x] **MT-05-07** — Implement CSV exports
+- [x] **MT-05-08** — Implement full backup and restore
 
 ### 06. Gym and equipment mapping
 
@@ -131,14 +131,14 @@ This is the canonical development backlog. Update it alongside development commi
 
 ### 09. Testing and release
 
-- [ ] **MT-09-01** — Test offline workout logging
-- [ ] **MT-09-02** — Test local data persistence
-- [ ] **MT-09-03** — Test backup and restore
-- [ ] **MT-09-04** — Validate workout and programme calculations
+- [x] **MT-09-01** — Test offline workout logging
+- [x] **MT-09-02** — Test local data persistence
+- [x] **MT-09-03** — Test backup and restore
+- [ ] **MT-09-04** — Validate workout and programme calculations — Partial: workout set/previous/duplicate/migration model tests pass; programme calculations pending.
 - [ ] **MT-09-05** — Test scheduling and rescheduling scenarios
 - [ ] **MT-09-06** — Test gym editor and equipment history
-- [ ] **MT-09-07** — Test mobile and desktop layouts
-- [ ] **MT-09-08** — Test light and dark modes
+- [ ] **MT-09-07** — Test mobile and desktop layouts — Partial: 390px mobile browser tested; desktop-specific layout validation pending.
+- [x] **MT-09-08** — Test light and dark modes
 - [ ] **MT-09-09** — Review privacy and security
 - [ ] **MT-09-10** — Complete end-to-end acceptance testing
 - [ ] **MT-09-11** — Deploy initial usable release
@@ -181,3 +181,5 @@ This is the canonical development backlog. Update it alongside development commi
 ## Change log
 
 - 2026-12-30 — Renamed repository verified. Initial backlog recorded; added final README update task at user request. No application changes made.
+
+- 2026-12-30 — Foundation, library and core workout logging built. Local verification: five Node model tests, TypeScript/Vite production build, Chromium browser test at /Momentus/ in light/dark mode, offline reload and save, custom exercise creation/editing, past workout, set add/remove, workout notes, history edit, duplicate and backup/CSV export/restore. Local browser test initially failed due to missing system binary, then inaccessible test server; recovered using an alternate Chromium binary and same-process server. CI / live deployment and physical device installation pending. Legacy data migration retains original browser storage and preserves variable reps; paste-notes import is reviewed and unchecked by default. Existing code remains available in Git history.
