@@ -7,13 +7,13 @@ This is the canonical development backlog. Update it alongside development commi
 
 ## Progress
 
-**29/83 tasks verified complete; 54 outstanding.** Eight future features are deferred. Foundation build and deployment verified for application commit `fce1356d51eafd02dd1c17036ee23e85083be1fa`.
+**30/83 tasks verified complete; 53 outstanding.** Eight future features are deferred. Foundation build and deployment verified for application commit `fce1356d51eafd02dd1c17036ee23e85083be1fa`.
 
 | Phase | Complete | Total | Status |
 | --- | ---: | ---: | --- |
 | 01 — Application foundation | 6 | 8 | Build and deployment verified; remaining work tracked |
 | 02 — Exercise library | 6 | 6 | Local verification / remaining work tracked |
-| 03 — Workout logging | 10 | 12 | Local verification / remaining work tracked |
+| 03 — Workout logging | 11 | 12 | Local verification / remaining work tracked |
 | 04 — Programme management | 0 | 11 | Pending review / development |
 | 05 — History and progress | 3 | 8 | Local verification / remaining work tracked |
 | 06 — Gym and equipment mapping | 0 | 12 | Pending review / development |
@@ -62,7 +62,7 @@ This is the canonical development backlog. Update it alongside development commi
 - [x] **MT-03-04** — Record weights and repetitions
 - [x] **MT-03-05** — Display previous session performance
 - [x] **MT-03-06** — Carry forward weight between current sets
-- [ ] **MT-03-07** — Add and remove sets and exercises — Partial: add/remove sets and add exercises browser-tested; remove-exercise control implemented but not separately tested.
+- [x] **MT-03-07** — Add and remove sets and exercises. Local Chromium suite passed against static dist, including cancellation, confirmed removal and draft persistence after reload. Offline reload timed out under Vite preview.
 - [x] **MT-03-08** — Support exercise and workout notes
 - [ ] **MT-03-09** — Implement session-only exercise substitutions — Partial: free-form draft editing supported; planned-workout substitutions require programme builder.
 - [x] **MT-03-10** — Save and resume incomplete workouts
