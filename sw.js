@@ -1,6 +1,6 @@
 /* The build injects hashed assets into this list. Only cache this app's own static files. */
-const CACHE = 'momentus-shell-f12676af3e4a';
-const SHELL = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./assets/index-CItcU_n_.js","./assets/index-m83AGPkz.css"];
+const CACHE = 'momentus-shell-af2e6f44ac5f';
+const SHELL = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./assets/index-BVXlb5fI.css","./assets/index-CCJXzmo-.js"];
 self.addEventListener('install', event => {event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)));});
 self.addEventListener('activate', event => {event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('momentus-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch', event=>{

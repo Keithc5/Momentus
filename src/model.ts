@@ -2,9 +2,9 @@ export const groups = ['Chest','Shoulders','Back','Arms','Legs','Core','Cardio']
 export type Group = typeof groups[number];
 export type Exercise = {id:string; name:string; groups:Group[]; kind:'strength'|'cardio'; custom?:boolean};
 export type SetEntry = {id:string; weight:number|null; reps:number|null; done:boolean; minutes?:number|null; distance?:number|null};
-export type ExerciseLog = {id:string; exerciseId:string; name:string; sets:SetEntry[]; notes:string; kind:'strength'|'cardio'; legacy?:unknown};
-export type Workout = {id:string; date:string; name:string; location:string; notes:string; exercises:ExerciseLog[]};
-export type State = {version:1; userId:string; customExercises:Exercise[]; workouts:Workout[]; draft:Workout|null; importedLegacyIds:string[]};
+export type ExerciseLog = {target?:string; id:string; exerciseId:string; name:string; sets:SetEntry[]; notes:string; kind:'strength'|'cardio'; legacy?:unknown};
+export type Workout = {sessionId?:string; id:string; date:string; name:string; location:string; notes:string; exercises:ExerciseLog[]};
+export type State = {programmes?:Programme[]; version:1; userId:string; customExercises:Exercise[]; workouts:Workout[]; draft:Workout|null; importedLegacyIds:string[]};
 export const uid = () => crypto.randomUUID();
 export function localDate(d=new Date()) {return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 const item = (id:string,name:string,g:Group[],kind:Exercise['kind']='strength'):Exercise => ({id,name,groups:g,kind});
@@ -57,7 +57,33 @@ export function importLegacy(state:State,data:unknown):State {
 export function isState(x:unknown):x is State {
  if(!x||typeof x!=='object')return false;
  const s=x as State;const string=(v:unknown)=>typeof v==='string';const float=(v:unknown)=>v===null||typeof v==='number'&&Number.isFinite(v)&&v>=0;
- const exercise=(e:ExerciseLog)=>e&&string(e.id)&&string(e.exerciseId)&&string(e.name)&&string(e.notes)&&['strength','cardio'].includes(e.kind)&&Array.isArray(e.sets)&&e.sets.every(t=>t&&string(t.id)&&float(t.weight)&&float(t.reps)&&typeof t.done==='boolean'&&(t.minutes===undefined||float(t.minutes))&&(t.distance===undefined||float(t.distance)));
- const workout=(w:Workout)=>w&&string(w.id)&&string(w.date)&&/^\d{4}-\d{2}-\d{2}$/.test(w.date)&&string(w.name)&&string(w.location)&&string(w.notes)&&Array.isArray(w.exercises)&&w.exercises.every(exercise);
- return s.version===1&&string(s.userId)&&Array.isArray(s.customExercises)&&s.customExercises.every(e=>e&&string(e.id)&&string(e.name)&&['strength','cardio'].includes(e.kind)&&Array.isArray(e.groups)&&e.groups.every(g=>groups.includes(g)))&&Array.isArray(s.workouts)&&s.workouts.every(workout)&&(s.draft===null||workout(s.draft))&&Array.isArray(s.importedLegacyIds)&&s.importedLegacyIds.every(string);
+ const exercise=(e:ExerciseLog)=>e&&(e.target===undefined||string(e.target))&&string(e.id)&&string(e.exerciseId)&&string(e.name)&&string(e.notes)&&['strength','cardio'].includes(e.kind)&&Array.isArray(e.sets)&&e.sets.every(t=>t&&string(t.id)&&float(t.weight)&&float(t.reps)&&typeof t.done==='boolean'&&(t.minutes===undefined||float(t.minutes))&&(t.distance===undefined||float(t.distance)));
+ const workout=(w:Workout)=>w&&(w.sessionId===undefined||string(w.sessionId))&&string(w.id)&&string(w.date)&&/^\d{4}-\d{2}-\d{2}$/.test(w.date)&&string(w.name)&&string(w.location)&&string(w.notes)&&Array.isArray(w.exercises)&&w.exercises.every(exercise);
+ return s.version===1&&string(s.userId)&&Array.isArray(s.customExercises)&&s.customExercises.every(e=>e&&string(e.id)&&string(e.name)&&['strength','cardio'].includes(e.kind)&&Array.isArray(e.groups)&&e.groups.every(g=>groups.includes(g)))&&Array.isArray(s.workouts)&&s.workouts.every(workout)&&(s.draft===null||workout(s.draft))&&Array.isArray(s.importedLegacyIds)&&s.importedLegacyIds.every(string)&& (s.programmes===undefined || (Array.isArray(s.programmes) && s.programmes.every(p=>validProgramme(p,[...library,...s.customExercises])) && new Set(s.programmes.map(p=>p.id)).size===s.programmes.length));
+}
+
+export type Prescription = {exerciseId:string; sets:number; target:string};
+export type Session = {id:string; name:string; day:number; items:Prescription[]};
+export type Programme = {id:string; name:string; archived:boolean; sessions:Session[]};
+export const weekdays = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+export function validProgramme(p:Programme, exercises:Exercise[]) {
+ const named=(v:string)=>typeof v==='string' && !!v.trim();
+ return !!p && named(p.id) && named(p.name) && typeof p.archived==='boolean' &&
+  Array.isArray(p.sessions) && p.sessions.length>0 &&
+  p.sessions.every(s=>s && named(s.id) && named(s.name) && Number.isInteger(s.day) &&
+   s.day>=0 && s.day<7 && Array.isArray(s.items) && s.items.length>0 &&
+   s.items.every(i=>{
+    if(!i || !Number.isInteger(i.sets) || i.sets<1 || i.sets>50 || typeof i.target!=='string') return false;
+    const exercise=exercises.find(e=>e.id===i.exerciseId);
+    if(!exercise || !/^[1-9]\d{0,3}(-[1-9]\d{0,3})?$/.test(i.target)) return false;
+    const [low,high]=i.target.split('-').map(Number);
+    return high===undefined || high>=low;
+   })) && new Set(p.sessions.map(s=>s.id)).size===p.sessions.length;
+}
+export function plannedWorkout(p:Programme,s:Session,all:Exercise[]):Workout {
+ return {...newWorkout(),sessionId:s.id,name:p.name+' · '+s.name,
+  exercises:s.items.map(i=>{
+   const e=all.find(e=>e.id===i.exerciseId)!;
+   return {...newExercise(e),target:i.target,sets:Array.from({length:i.sets},()=>blankSet())};
+  })};
 }

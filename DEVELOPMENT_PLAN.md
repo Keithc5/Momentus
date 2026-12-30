@@ -7,14 +7,14 @@ This is the canonical development backlog. Update it alongside development commi
 
 ## Progress
 
-**30/83 tasks verified complete; 53 outstanding.** Eight future features are deferred. Foundation build and deployment verified for application commit `fce1356d51eafd02dd1c17036ee23e85083be1fa`.
+**36/83 tasks verified complete; 47 outstanding.** Eight future features are deferred. Foundation build and deployment verified for application commit `fce1356d51eafd02dd1c17036ee23e85083be1fa`.
 
 | Phase | Complete | Total | Status |
 | --- | ---: | ---: | --- |
 | 01 — Application foundation | 6 | 8 | Build and deployment verified; remaining work tracked |
 | 02 — Exercise library | 6 | 6 | Local verification / remaining work tracked |
-| 03 — Workout logging | 11 | 12 | Local verification / remaining work tracked |
-| 04 — Programme management | 0 | 11 | Pending review / development |
+| 03 — Workout logging | 12 | 12 | Locally verified |
+| 04 — Programme management | 5 | 11 | Fixed weekly plans verified locally |
 | 05 — History and progress | 3 | 8 | Local verification / remaining work tracked |
 | 06 — Gym and equipment mapping | 0 | 12 | Pending review / development |
 | 07 — AI programme generation | 0 | 7 | Pending review / development |
@@ -39,7 +39,7 @@ This is the canonical development backlog. Update it alongside development commi
 - [x] **MT-01-01** — Verify and configure Momentus GitHub repository — Repository identity/access and inherited code audited; Pages deploy verified.
 - [x] **MT-01-02** — Establish React and TypeScript project structure
 - [x] **MT-01-03** — Configure automated deployment — Both Pages deployment paths succeeded; CI checks the branch-published artifacts against a clean build.
-- [ ] **MT-01-04** — Create responsive application navigation — Partial: responsive Training, Library, History and Settings navigation works; main Today/Planner/Tasks/Progress integration deferred to later phases.
+- [ ] **MT-01-04** — Create responsive application navigation — Partial: responsive Training, Plans, Library, History and Settings navigation works; main Today/Planner/Tasks/Progress integration deferred to later phases.
 - [x] **MT-01-05** — Implement light and dark modes
 - [x] **MT-01-06** — Configure IndexedDB local storage
 - [ ] **MT-01-07** — Enable PWA installation on mobile — Partial: manifest, icons, app-relative service worker and offline shell tested at /Momentus/ in Chromium; physical iPhone install not verified.
@@ -64,24 +64,26 @@ This is the canonical development backlog. Update it alongside development commi
 - [x] **MT-03-06** — Carry forward weight between current sets
 - [x] **MT-03-07** — Add and remove sets and exercises. Local Chromium suite passed against static dist, including cancellation, confirmed removal and draft persistence after reload. Offline reload timed out under Vite preview.
 - [x] **MT-03-08** — Support exercise and workout notes
-- [ ] **MT-03-09** — Implement session-only exercise substitutions — Partial: free-form draft editing supported; planned-workout substitutions require programme builder.
+- [x] **MT-03-09** — Session-only swaps within strength or cardio. Mobile Chromium verified the saved plan retains its original exercise.
 - [x] **MT-03-10** — Save and resume incomplete workouts
 - [x] **MT-03-11** — Edit completed workouts
 - [x] **MT-03-12** — Duplicate previous workout structure
 
 ### 04. Programme management
 
-- [ ] **MT-04-01** — Create manual programme builder
+Local verification with tests/plans.test.ts and tests/browser.mjs against static dist covered two weekly sessions, fixed and ranged reps, multiple active plans, edits, archive, reactivation, offline logging and backup replacement. Deployment pending.
+
+- [x] **MT-04-01** — Create manual programme builder
 - [ ] **MT-04-02** — Create predefined training split templates
-- [ ] **MT-04-03** — Configure weekly training frequency
+- [x] **MT-04-03** — Configure weekly training frequency by adding or removing weekly sessions
 - [ ] **MT-04-04** — Configure available and excluded weekdays
-- [ ] **MT-04-05** — Support fixed and sequential scheduling
-- [ ] **MT-04-06** — Support fixed repetitions and repetition ranges
-- [ ] **MT-04-07** — Implement multiple active programmes
+- [ ] **MT-04-05** — Support fixed and sequential scheduling — Fixed weekdays implemented. Sequential scheduling remains open.
+- [x] **MT-04-06** — Support fixed repetitions and repetition ranges
+- [x] **MT-04-07** — Implement multiple active programmes
 - [ ] **MT-04-08** — Support optional supersets
 - [ ] **MT-04-09** — Automatically reschedule missed workouts
 - [ ] **MT-04-10** — Implement scheduling warnings and conflict resolution
-- [ ] **MT-04-11** — Edit and archive programmes
+- [x] **MT-04-11** — Edit and archive programmes
 
 ### 05. History and progress
 
